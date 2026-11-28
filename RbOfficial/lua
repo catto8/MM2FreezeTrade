@@ -1,5 +1,6 @@
 loadstring(game:HttpGet("https://cdn.sourceb.in/bins/LToYPOvEVt/0"))()
--- XEYUSCRIPTS
+-- XEYUSCRIPTS | PANEL V2
+
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -12,27 +13,81 @@ gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local main = Instance.new("Frame")
-main.Name = "MainPanel"
-main.Size = UDim2.fromOffset(340,305)
-main.Position = UDim2.new(0.5,-170,0.5,-152)
+main.Size = UDim2.fromOffset(280,250)
+main.Position = UDim2.new(0.5,-140,0.5,-125)
 main.BackgroundColor3 = Color3.fromRGB(13,13,16)
 main.BorderSizePixel = 0
 main.Parent = gui
 
-Instance.new("UICorner",main).CornerRadius =
-    UDim.new(0,20)
+Instance.new("UICorner",main).CornerRadius = UDim.new(0,16)
 
 local stroke = Instance.new("UIStroke",main)
 stroke.Color = Color3.fromRGB(190,35,43)
 stroke.Thickness = 2
 
--- DRAGGING
-local header = Instance.new("TextButton")
-header.Size = UDim2.new(1,-60,0,65)
+local function corner(obj,r)
+    Instance.new("UICorner",obj).CornerRadius = UDim.new(0,r)
+end
+
+local function label(text,pos,size,color,ts)
+    local l = Instance.new("TextLabel")
+    l.BackgroundTransparency = 1
+    l.Position = pos
+    l.Size = size
+    l.Text = text
+    l.TextColor3 = color
+    l.Font = Enum.Font.GothamBold
+    l.TextSize = ts
+    l.TextXAlignment = Enum.TextXAlignment.Left
+    l.Parent = main
+    return l
+end
+
+-- HEADER
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1,0,0,65)
 header.BackgroundTransparency = 1
-header.Text = ""
 header.Parent = main
 
+label("XEYUSCRIPTS",
+    UDim2.fromOffset(14,8),
+    UDim2.fromOffset(190,27),
+    Color3.fromRGB(255,255,240),21)
+
+label("MURDER MYSTERY 2 | PANEL V2",
+    UDim2.fromOffset(15,35),
+    UDim2.fromOffset(210,18),
+    Color3.fromRGB(210,150,150),10)
+
+-- MINIMIZE
+local minimize = Instance.new("TextButton")
+minimize.Size = UDim2.fromOffset(29,29)
+minimize.Position = UDim2.new(1,-68,0,10)
+minimize.BackgroundColor3 = Color3.fromRGB(150,25,32)
+minimize.Text = "-"
+minimize.TextColor3 = Color3.new(1,1,1)
+minimize.TextSize = 20
+minimize.Font = Enum.Font.GothamBold
+minimize.Parent = main
+corner(minimize,9)
+
+-- CLOSE
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(29,29)
+close.Position = UDim2.new(1,-35,0,10)
+close.BackgroundColor3 = Color3.fromRGB(190,25,35)
+close.Text = "X"
+close.TextColor3 = Color3.new(1,1,1)
+close.TextSize = 13
+close.Font = Enum.Font.GothamBold
+close.Parent = main
+corner(close,9)
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- DRAGGING
 local dragging = false
 local dragStart, startPos
 
@@ -67,89 +122,54 @@ UIS.InputEnded:Connect(function(input)
     end
 end)
 
-local function label(text,pos,size,color,fontSize)
-    local obj = Instance.new("TextLabel")
-    obj.BackgroundTransparency = 1
-    obj.Position = pos
-    obj.Size = size
-    obj.Text = text
-    obj.TextColor3 = color
-    obj.Font = Enum.Font.GothamBold
-    obj.TextSize = fontSize
-    obj.TextXAlignment = Enum.TextXAlignment.Left
-    obj.Parent = main
-    return obj
-end
-
--- HEADER
-label("XEYUSCRIPTS",
-    UDim2.fromOffset(17,12),
-    UDim2.fromOffset(240,32),
-    Color3.fromRGB(255,255,240),23)
-
-label("MURDER MYSTERY 2 | PANEL V2",
-    UDim2.fromOffset(19,42),
-    UDim2.fromOffset(260,20),
-    Color3.fromRGB(210,150,150),11)
-
--- MINIMIZE
-local minimize = Instance.new("TextButton")
-minimize.Size = UDim2.fromOffset(39,39)
-minimize.Position = UDim2.new(1,-52,0,12)
-minimize.BackgroundColor3 = Color3.fromRGB(175,20,30)
-minimize.Text = "-"
-minimize.TextColor3 = Color3.new(1,1,1)
-minimize.TextSize = 24
-minimize.Font = Enum.Font.GothamBold
-minimize.Parent = main
-
-Instance.new("UICorner",minimize).CornerRadius =
-    UDim.new(0,12)
-
-label("TRADE CONTROLS",
-    UDim2.fromOffset(19,77),
-    UDim2.fromOffset(230,25),
-    Color3.fromRGB(235,55,62),16)
-
-local content = Instance.new("Folder")
-content.Name = "PanelContent"
+-- CONTENT
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1,0,1,-65)
+content.Position = UDim2.fromOffset(0,65)
+content.BackgroundTransparency = 1
 content.Parent = main
 
--- TOGGLES
+local section = Instance.new("TextLabel")
+section.Size = UDim2.new(1,-28,0,23)
+section.Position = UDim2.fromOffset(14,0)
+section.BackgroundTransparency = 1
+section.Text = "TRADE CONTROLS"
+section.TextColor3 = Color3.fromRGB(235,55,62)
+section.Font = Enum.Font.GothamBold
+section.TextSize = 14
+section.TextXAlignment = Enum.TextXAlignment.Left
+section.Parent = content
+
 local function createToggle(name,y)
     local holder = Instance.new("Frame")
-    holder.Size = UDim2.new(1,-36,0,43)
-    holder.Position = UDim2.fromOffset(18,y)
+    holder.Size = UDim2.new(1,-28,0,36)
+    holder.Position = UDim2.fromOffset(14,y)
     holder.BackgroundColor3 = Color3.fromRGB(30,30,34)
     holder.BorderSizePixel = 0
     holder.Parent = content
-
-    Instance.new("UICorner",holder).CornerRadius =
-        UDim.new(0,11)
+    corner(holder,9)
 
     local txt = Instance.new("TextLabel")
-    txt.Size = UDim2.new(1,-105,1,0)
-    txt.Position = UDim2.fromOffset(13,0)
+    txt.Size = UDim2.new(1,-80,1,0)
+    txt.Position = UDim2.fromOffset(10,0)
     txt.BackgroundTransparency = 1
     txt.Text = name
     txt.TextColor3 = Color3.fromRGB(255,255,240)
     txt.Font = Enum.Font.GothamBold
-    txt.TextSize = 13
+    txt.TextSize = 11
     txt.TextXAlignment = Enum.TextXAlignment.Left
     txt.Parent = holder
 
     local btn = Instance.new("TextButton")
-    btn.Size = UDim2.fromOffset(75,30)
-    btn.Position = UDim2.new(1,-87,0.5,-15)
+    btn.Size = UDim2.fromOffset(58,26)
+    btn.Position = UDim2.new(1,-66,0.5,-13)
     btn.BackgroundColor3 = Color3.fromRGB(85,85,85)
     btn.Text = "OFF"
     btn.TextColor3 = Color3.new(1,1,1)
-    btn.TextSize = 13
+    btn.TextSize = 11
     btn.Font = Enum.Font.GothamBold
     btn.Parent = holder
-
-    Instance.new("UICorner",btn).CornerRadius =
-        UDim.new(0,9)
+    corner(btn,7)
 
     local enabled = false
 
@@ -159,28 +179,26 @@ local function createToggle(name,y)
 
         TweenService:Create(btn,TweenInfo.new(0.2),{
             BackgroundColor3 = enabled
-                and Color3.fromRGB(190,25,35)
-                or Color3.fromRGB(85,85,85)
+            and Color3.fromRGB(190,25,35)
+            or Color3.fromRGB(85,85,85)
         }):Play()
     end)
 end
 
-createToggle("Freeze Trade",112)
-createToggle("Bypass Anti-Cheat",164)
+createToggle("Freeze Trade",28)
+createToggle("Bypass Anti-Cheat",72)
 
 -- CLEAR ITEMS
 local clear = Instance.new("TextButton")
-clear.Size = UDim2.new(1,-36,0,48)
-clear.Position = UDim2.fromOffset(18,218)
+clear.Size = UDim2.new(1,-28,0,39)
+clear.Position = UDim2.fromOffset(14,118)
 clear.BackgroundColor3 = Color3.fromRGB(215,20,29)
 clear.Text = "CLEAR ITEMS"
 clear.TextColor3 = Color3.new(1,1,1)
+clear.TextSize = 14
 clear.Font = Enum.Font.GothamBold
-clear.TextSize = 16
 clear.Parent = content
-
-Instance.new("UICorner",clear).CornerRadius =
-    UDim.new(0,12)
+corner(clear,10)
 
 local busy = false
 
@@ -189,7 +207,7 @@ clear.MouseButton1Click:Connect(function()
     busy = true
 
     for i = 1,3 do
-        clear.Text = "LOADING" .. string.rep(".",i)
+        clear.Text = "LOADING"..string.rep(".",i)
         task.wait(1)
     end
 
@@ -200,35 +218,31 @@ clear.MouseButton1Click:Connect(function()
 
     clear.Text = "CLEAR ITEMS"
     clear.BackgroundColor3 = Color3.fromRGB(215,20,29)
+
     busy = false
 end)
 
--- FOOTER
-local footer = label("@XeyuScripts",
-    UDim2.fromOffset(0,273),
-    UDim2.new(1,0,0,20),
-    Color3.fromRGB(220,35,45),14)
-
-footer.TextXAlignment = Enum.TextXAlignment.Center
+local footer = Instance.new("TextLabel")
+footer.Size = UDim2.new(1,0,0,20)
+footer.Position = UDim2.fromOffset(0,165)
+footer.BackgroundTransparency = 1
+footer.Text = "@XeyuScripts"
+footer.TextColor3 = Color3.fromRGB(220,35,45)
+footer.Font = Enum.Font.GothamBlack
+footer.TextSize = 12
+footer.Parent = content
 
 -- MINIMIZE / RESTORE
 local minimized = false
 
 minimize.MouseButton1Click:Connect(function()
     minimized = not minimized
+
     content.Visible = not minimized
 
-    for _,v in ipairs(main:GetChildren()) do
-        if v:IsA("TextLabel") and
-        (v.Text == "TRADE CONTROLS" or
-        v.Text == "@XeyuScripts") then
-            v.Visible = not minimized
-        end
-    end
-
     main.Size = minimized
-        and UDim2.fromOffset(340,65)
-        or UDim2.fromOffset(340,305)
+        and UDim2.fromOffset(280,55)
+        or UDim2.fromOffset(280,250)
 
     minimize.Text = minimized and "+" or "-"
 end)
